@@ -1,0 +1,11 @@
+# Resource drop: full clocks, then CPU throttled at t = 8 s (e.g. thermal or power cap).
+# Expected latency ~0.79 s -> ~1.9 s.
+name: jetson_dvfs_step
+mode: target
+profile: configs/hardware/jetson_orin_nx_dvfs.yaml
+seed: 0
+process:
+  type: schedule
+  schedule:
+    - {t: 0.0, state: cpu1984_gpu918}
+    - {t: 8.0, state: cpu729.6_gpu408}

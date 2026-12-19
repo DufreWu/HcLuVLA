@@ -1,0 +1,7 @@
+# Machine-specific locations. Relative paths are resolved against the HcLuVLA root.
+# Each entry can be overridden by an environment variable (shown on the right).
+vla_hil_root: ../VLA_HIL                              # HCLUVLA_VLA_HIL_ROOT  (read-only dependency)
+lerobot_root: ../lerobot                              # reference checkout only; the installed package is used
+python:
+  sim: ~/miniconda3/envs/env_isaacsim/bin/python      # HCLUVLA_SIM_PYTHON    Isaac Sim 6.0 env, runs evaluate.py
+  policy: ~/miniconda3/envs/hcluvla/bin/python        # HCLUVLA_POLICY_PYTHON LeRobot 0.4.3 + CUDA torch, runs policy_server.py

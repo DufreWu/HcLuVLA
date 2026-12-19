@@ -1,0 +1,12 @@
+# Dynamic computing resources: the active DVFS operating point switches as a continuous-time
+# Markov chain (exponential dwell, uniform jump to another state). Expected latencies:
+# ~0.79 s, ~1.09 s, ~1.81 s, ~3.12 s.
+name: jetson_dvfs_markov
+mode: target
+profile: configs/hardware/jetson_orin_nx_dvfs.yaml
+seed: 0
+process:
+  type: markov
+  states: [cpu1984_gpu918, cpu1344_gpu918, cpu729.6_gpu714, cpu422.4_gpu408]
+  initial: cpu1984_gpu918
+  mean_dwell_s: 4.0

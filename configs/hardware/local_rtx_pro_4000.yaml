@@ -1,0 +1,279 @@
+name: local_rtx_pro_4000
+device: NVIDIA RTX PRO 4000 Blackwell Generation Laptop GPU
+policy: smolvla
+source:
+  type: hcluvla_profiler
+  backend: standin
+states:
+  gpu_default:
+    knobs:
+      device: cuda
+    latency_ms:
+      kind: empirical
+      samples:
+      - 96.5957
+      - 94.406
+      - 95.1963
+      - 94.2453
+      - 96.1757
+      - 95.5705
+      - 96.8622
+      - 94.3991
+      - 95.3248
+      - 90.4081
+      - 90.3092
+      - 92.3627
+      - 92.8608
+      - 93.0894
+      - 89.8131
+      - 90.7326
+      - 93.5539
+      - 91.3457
+      - 93.7454
+      - 94.4797
+      - 95.4595
+      - 91.669
+      - 95.8584
+      - 96.0662
+      - 93.5419
+      - 94.2706
+      - 93.4204
+      - 93.4693
+      - 91.5611
+      - 91.8759
+      - 92.0392
+      - 93.4288
+      - 96.15
+      - 96.2896
+      - 94.4134
+      - 95.4672
+      - 96.2332
+      - 94.3795
+      - 94.5384
+      - 95.5389
+      - 94.3863
+      - 97.506
+      - 94.3102
+      - 99.0365
+      - 94.407
+      - 93.2756
+      - 92.5793
+      - 93.9036
+      - 96.2515
+      - 95.6812
+      - 94.1628
+      - 97.879
+      - 94.0923
+      - 96.036
+      - 97.0947
+      - 95.6477
+      - 93.2625
+      - 94.3025
+      - 94.4072
+      - 94.0755
+      - 93.4912
+      - 94.9369
+      - 90.8504
+      - 91.582
+      - 91.9057
+      - 93.3715
+      - 91.2412
+      - 95.0006
+      - 93.8185
+      - 98.2901
+      - 93.3162
+      - 91.6678
+      - 94.9047
+      - 92.1747
+      - 95.2547
+      - 92.9677
+      - 95.1278
+      - 94.0318
+      - 91.9976
+      - 95.6433
+      - 95.0014
+      - 96.5609
+      - 93.6702
+      - 94.2782
+      - 91.5179
+      - 96.1711
+      - 92.5051
+      - 95.6112
+      - 96.0618
+      - 95.5455
+      - 94.3982
+      - 94.9278
+      - 96.9388
+      - 95.2415
+      - 97.2396
+      - 93.6912
+      - 93.1811
+      - 96.1815
+      - 94.9695
+      - 93.7154
+    summary:
+      n: 100
+      mean: 94.28426399999998
+      std: 1.8642855381029477
+      min: 89.8131
+      p5: 91.22166
+      p50: 94.3829
+      p95: 97.101945
+      p99: 98.297564
+      max: 99.0365
+    extra:
+      per_task_summary:
+        Grasp the red cube and lift it above the table.:
+          n: 50
+          mean: 94.169674559962
+          std: 1.9725208857149108
+          min: 89.81306799978483
+          p5: 90.55411569934222
+          p50: 94.38294900064648
+          p95: 96.74227454888751
+          p99: 98.28654684934008
+          max: 99.03646000020672
+        Push the red cube to the green target on the table.:
+          n: 50
+          mean: 94.3988448001619
+          std: 1.7619336973589905
+          min: 90.8503530008602
+          p5: 91.54675150093681
+          p50: 94.35033599947928
+          p95: 97.17437980107206
+          p99: 98.08862417794444
+          max: 98.29007199732587
+      warmup: 10
+      seed: 0
+      device_info:
+        platform: Linux-7.0.0-44-generic-x86_64-with-glibc2.39
+        machine: x86_64
+        cpu: Intel(R) Core(TM) Ultra 7 265HX
+        device: cuda
+        torch: 2.7.1+cu128
+        cuda: '12.8'
+        gpu: NVIDIA RTX PRO 4000 Blackwell Generation Laptop GPU
+        gpu_capability: '12.0'
+        cpu_threads: 20
+        nvidia_smi:
+          name: NVIDIA RTX PRO 4000 Blackwell Generation Laptop GPU
+          driver_version: 595.99.02
+          clocks.sm: 1867 MHz
+          clocks.max.sm: 3090 MHz
+          power.limit: '[N/A]'
+          pstate: P2
+      backend:
+        backend: standin
+        model: lerobot/smolvla_base
+        note: Franka feature layout; latency only
+      provenance:
+        created_utc: '2026-12-19T20:01:53+00:00'
+        host:
+          platform: Linux-7.0.0-44-generic-x86_64-with-glibc2.39
+          machine: x86_64
+          python: 3.10.22
+          executable: /home/chenwu/miniconda3/envs/hcluvla/bin/python
+        packages:
+          numpy: 2.2.6
+          PyYAML: 6.0.5
+          torch: 2.7.1+cu128
+          lerobot: 0.4.3
+        repos:
+          hcluvla:
+            commit: HEAD
+            dirty: false
+  cpu_only:
+    knobs:
+      device: cpu
+    latency_ms:
+      kind: empirical
+      samples:
+      - 2130.1605
+      - 1195.0216
+      - 586.6622
+      - 1503.5122
+      - 2150.261
+      - 3167.9311
+      - 552.7603
+      - 588.3426
+      - 846.1958
+      - 1787.863
+      - 2122.7824
+      - 870.2818
+      - 848.5657
+      - 1742.0277
+      - 680.26
+      - 540.2366
+      - 543.4419
+      - 1732.3202
+      - 513.8507
+      - 881.9104
+    summary:
+      n: 20
+      mean: 1249.2193814499842
+      std: 750.2281190825553
+      min: 513.8507070005289
+      p5: 538.917266401586
+      p50: 876.0960769996018
+      p95: 2201.1444868978297
+      p99: 2974.5737765797808
+      max: 3167.9310990002705
+    extra:
+      per_task_summary:
+        Grasp the red cube and lift it above the table.:
+          n: 10
+          mean: 1450.8710289999726
+          std: 865.6222217014595
+          min: 552.7602750007645
+          p5: 568.0161610507639
+          p50: 1349.2668865001178
+          p95: 2709.979545899113
+          p99: 3076.340788380039
+          max: 3167.9310990002705
+        Push the red cube to the green target on the table.:
+          n: 10
+          mean: 1047.5677338999958
+          std: 590.3876473280543
+          min: 513.8507070005289
+          p5: 525.7243404010296
+          p50: 859.4237699981022
+          p95: 1951.4427698009963
+          p99: 2088.5144531609694
+          max: 2122.7823740009626
+      warmup: 2
+      seed: 0
+      device_info:
+        platform: Linux-7.0.0-44-generic-x86_64-with-glibc2.39
+        machine: x86_64
+        cpu: Intel(R) Core(TM) Ultra 7 265HX
+        device: cpu
+        torch: 2.7.1+cu128
+        cuda: '12.8'
+        cpu_threads: 20
+        nvidia_smi:
+          name: NVIDIA RTX PRO 4000 Blackwell Generation Laptop GPU
+          driver_version: 595.99.02
+          clocks.sm: 180 MHz
+          clocks.max.sm: 3090 MHz
+          power.limit: '[N/A]'
+          pstate: P8
+      backend:
+        backend: standin
+        model: lerobot/smolvla_base
+        note: Franka feature layout; latency only
+      provenance:
+        created_utc: '2026-12-19T20:02:37+00:00'
+        host:
+          platform: Linux-7.0.0-44-generic-x86_64-with-glibc2.39
+          machine: x86_64
+          python: 3.10.22
+          executable: /home/chenwu/miniconda3/envs/hcluvla/bin/python
+        packages:
+          numpy: 2.2.6
+          PyYAML: 6.0.5
+          torch: 2.7.1+cu128
+          lerobot: 0.4.3
+        repos:
+          hcluvla:
+            commit: HEAD
+            dirty: false

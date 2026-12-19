@@ -1,0 +1,22 @@
+# Pipeline smoke test: VLA-HIL mock server (robot holds its pose; task failure is expected).
+# Verifies transport, latency injection and logging end to end without a trained checkpoint.
+name: smoke_mock
+policy_server:
+  mock: true
+  port: 18080
+  startup_timeout_s: 60
+proxy:
+  port: 18081
+scenarios:
+  - configs/latency/none.yaml
+  - configs/latency/jetson_dvfs_markov.yaml
+evaluate:                     # passed to VLA-HIL simulator/evaluate.py
+  task: grasping
+  episodes: 1
+  seeds: [42]
+  mode: continuous
+  execute_steps: 25
+  prefetch: 20
+  timeout: 12
+  headless: true
+  allow_mock: true

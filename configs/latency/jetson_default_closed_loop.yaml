@@ -1,0 +1,13 @@
+# Fidelity check: emulate the Jetson Orin NX as measured inside VLA-HIL's closed loop
+# (stock governors, MAXN; server inference ~0.99 s). The extra network delay approximates the
+# Jetson's LAN transport overhead beyond loopback (measured communication_ms median ~138 ms;
+# loopback on the host already pays part of it, so 100 ms is used). Compare against VLA-HIL's
+# real Jetson run (outputs/eval_jetson_continuous: grasping 47%, pushing 10%).
+name: jetson_default_closed_loop
+mode: target
+profile: configs/hardware/jetson_orin_nx_closed_loop.yaml
+network_ms: {kind: constant, value: 100}
+seed: 0
+process:
+  type: static
+  states: [default]

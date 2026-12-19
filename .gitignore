@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Large / generated artifacts (directories are kept via .gitkeep)
+data/*
+checkpoints/*
+outputs/*
+experiments/*
+!data/.gitkeep
+!checkpoints/.gitkeep
+!outputs/.gitkeep
+!experiments/.gitkeep
+
+# Notebooks
+notebooks/.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

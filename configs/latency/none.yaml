@@ -1,0 +1,3 @@
+# Baseline: no injected latency. The policy runs at the speed of the host it is served from.
+name: none
+mode: passthrough

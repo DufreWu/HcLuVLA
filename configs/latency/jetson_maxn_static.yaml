@@ -1,0 +1,9 @@
+# Emulate a Jetson Orin NX 16GB at maximum CPU/GPU clocks for the whole episode.
+# target mode: the host's own inference time is padded up to the sampled Jetson latency.
+name: jetson_maxn_static
+mode: target
+profile: configs/hardware/jetson_orin_nx_dvfs.yaml
+seed: 0
+process:
+  type: static
+  states: [cpu1984_gpu918]

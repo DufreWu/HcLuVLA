@@ -1,0 +1,25 @@
+# Baseline: the original fine-tuned SmolVLA (VLA-HIL export, unmodified) under latency scenarios.
+# Place or symlink the exported checkpoint directory (with scene_contract.json) at policy_server.model.
+name: baseline_smolvla
+policy_server:
+  mock: false
+  model: checkpoints/nx_multitask_v2
+  device: cuda
+  port: 18080
+  startup_timeout_s: 900
+proxy:
+  port: 18081
+scenarios:
+  - configs/latency/none.yaml
+  - configs/latency/jetson_maxn_static.yaml
+  - configs/latency/jetson_dvfs_step.yaml
+  - configs/latency/jetson_dvfs_markov.yaml
+evaluate:
+  task: both
+  episodes: 10
+  seeds: [42, 43, 44]
+  mode: continuous            # sync mode pauses physics, so latency would have no effect
+  execute_steps: 25
+  prefetch: 20
+  timeout: 30
+  headless: true
